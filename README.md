@@ -2,7 +2,7 @@
 
 Existing Arabic RTL static Astro architecture retained, plus a genuine noindex error page and a data-driven topic cluster. Independent nonprofit tourism and public education information, not an official operator or registered-charity claim.
 
-Exact existing stack: Node 24.21.0, pnpm 12.4.0, Astro 7.3.2, Tailwind 4.3.3, TypeScript 6.0.3, Wrangler 4.130.0. Package versions, lockfile and narrow esbuild/workerd build permissions retained.
+Exact existing stack: Node 24.21.0, pnpm 12.4.0, Astro 7.4.10, Tailwind 4.3.3, TypeScript 6.0.3, Wrangler 4.168.0. The lockfile includes security updates; narrow esbuild/workerd build permissions are retained.
 
 Validation commands: `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm run build`, `node scripts/preflight.mjs`, `npx wrangler deploy --dry-run`.
 

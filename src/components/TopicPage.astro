@@ -80,6 +80,8 @@ const related = topic.related.map((slug) => TOPICS.find((t) => t.slug === slug))
             </div>
           ))}
 
+          {topic.slug === 'lake-safety' && <p class="updated-note">تحديث إرشادات السلامة: 26 نوفمبر 2026. إرشادات عامة: <a href="https://998.gov.sa/ar/Page/News/2696/">الدفاع المدني السعودي</a> · <a href="https://www.spa.gov.sa/w1820065">وكالة الأنباء السعودية: التحذير من السيول المنقولة</a>. لا تصف هذه المصادر حالة الموقع لحظة الزيارة.</p>}
+
           <div class="faq">
             <p class="eyebrow">أسئلة شائعة</p>
             {topic.faqs.map((f) => (

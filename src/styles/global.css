@@ -312,7 +312,7 @@ dialog p, dialog li { color:var(--muted); }
   .site-header { padding:12px 0; }
   .brand img { width:190px; }
   .hero { padding-top:125px; min-height:930px; }
-  .page-hero { padding-top:140px; }
+  .page-hero { padding-top:200px; }
   .hero h1 { font-size:clamp(3.5rem, 18vw, 5.8rem); }
   .facts, .plan-grid, .nearby-grid { grid-template-columns:1fr; }
   .fact { border-inline-start:0; border-top:1px solid var(--line); }
