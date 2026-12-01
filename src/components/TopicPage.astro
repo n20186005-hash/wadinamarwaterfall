@@ -97,6 +97,7 @@ const related = topic.related.map((slug) => TOPICS.find((t) => t.slug === slug))
           <h2>اقرأ أيضاً</h2>
           <div class="inline-links">
             {related.map((t) => <a href={`/${t.slug}/`}>{t.h1}</a>)}
+            {topic.slug === 'nearby-attractions' && <a href="/saudi-national-museum-riyadh/">المتحف الوطني السعودي في الرياض</a>}
           </div>
           <p class="updated-note">آخر مراجعة: {topic.updated}</p>
           <div class="inline-links"><a href="/#sources">المصادر ونطاق التحقق</a></div>

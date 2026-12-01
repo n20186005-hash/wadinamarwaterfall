@@ -18,6 +18,7 @@ public/favicon-16.png
 public/favicon-32.png
 public/favicon.svg
 public/images/README.txt
+public/images/saudi-national-museum-riyadh.webp
 public/images/wadi-namar-evening.jpg
 public/images/wadi-namar-lake-view.jpg
 public/images/wadi-namar-waterfall-hero.jpg
@@ -36,6 +37,7 @@ src/layouts/BaseLayout.astro
 src/pages/404.astro
 src/pages/[topic].astro
 src/pages/index.astro
+src/pages/saudi-national-museum-riyadh.astro
 src/styles/global.css
 src/worker.js
 tsconfig.json

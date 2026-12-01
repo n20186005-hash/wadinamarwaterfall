@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const pathname = '/saudi-national-museum-riyadh/';
+const name = 'المتحف الوطني السعودي في الرياض';
+const title = name + ' | المواعيد والدخول والخريطة';
+const description = 'خطط لزيارة المتحف الوطني السعودي في حي المربع: ساعات العمل، دخول القاعات الدائمة، المدخل الشرقي وطريقة الجمع بين المتحف ووادي نمار.';
+const image = {
+  path: '/images/saudi-national-museum-riyadh.webp',
+  alt: 'ممر خارجي بفتحات حجرية تطل على أشجار وساحة في المتحف الوطني السعودي',
+};
+const museumSite = 'https://engage.moc.gov.sa/national_museum/';
+const visit = museumSite + 'my-visit/';
+const tickets = museumSite + 'book-your-tickets/?lang=ar';
+const faq = museumSite + 'faq-page/';
+const ministry = 'https://www.moc.gov.sa/Modules/Pages/CulturalCenterAndAssets/The-National-Museum-of-Saudi-Arabia';
+const visitSaudi = 'https://www.visitsaudi.com/ar/riyadh/attractions/the-national-museum-of-saudi-arabia';
+const map = 'https://maps.app.goo.gl/drVCrvRC8eE386fVA';
+const root = new URL('/', Astro.site).href;
+const url = new URL(pathname, root).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': url,
+  url,
+  name,
+  description,
+  inLanguage: 'ar-SA',
+  about: {
+    '@type': 'Museum',
+    name: 'المتحف الوطني السعودي',
+    url: museumSite,
+    hasMap: map,
+    image: new URL(image.path, root).href,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '2722 طريق الملك سعود، حي المربع',
+      addressLocality: 'الرياض',
+      postalCode: '12631',
+      addressCountry: 'SA',
+    },
+  },
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: root },
+      { '@type': 'ListItem', position: 2, name: 'وجهات قريبة من وادي نمار', item: new URL('/nearby-attractions/', root).href },
+      { '@type': 'ListItem', position: 3, name, item: url },
+    ],
+  },
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath={pathname} socialImage={image} jsonLd={jsonLd}>
+  <SiteHeader />
+  <main id="top">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="مسار التنقل">
+          <a href="/">الرئيسية</a>
+          <span aria-hidden="true">/</span>
+          <a href="/nearby-attractions/">وجهات قريبة من وادي نمار</a>
+        </nav>
+        <h1>{name}</h1>
+        <p class="lead">تأخذك قاعات المتحف في حي المربع من تاريخ الجزيرة العربية القديم إلى نشأة الدولة السعودية. خصص له زيارة مستقلة في جدولك إذا كنت تنوي المشي في وادي نمار في اليوم نفسه.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href={map}>خريطة المتحف</a>
+          <a class="btn" href={tickets}>التذاكر والفعاليات</a>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container article-grid">
+        <article class="article-card glass">
+          <section class="topic-section">
+            <h2>ماذا تشاهد في القاعات؟</h2>
+            <p>ابدأ بقاعة الإنسان والكون إذا أردت تمهيداً عن بدايات الحياة والبيئة في الجزيرة العربية. تابع إلى الممالك العربية القديمة وعصر ما قبل الإسلام، أو اختر القاعات التي تتناول تاريخ الدولة السعودية إذا كان وقتك قصيراً. تُعرض القطع الأثرية والمخطوطات ضمن موضوعات القاعات، وتتوفر لوحات تعريفية بالعربية والإنجليزية.</p>
+            <p>يقدّر المتحف جولة القاعات بساعة إلى ساعتين في المتوسط. إذا كنت تزوره مع أطفال، فاختيار قاعتين أو ثلاث مسبقاً يترك وقتاً للتوقف عند المعروضات التي تثير أسئلتهم.</p>
+          </section>
+          <section class="topic-section">
+            <h2>ساعات العمل</h2>
+            <ul>
+              <li>الاثنين والثلاثاء والأربعاء والسبت: من التاسعة صباحاً إلى السابعة مساءً.</li>
+              <li>الخميس: من التاسعة صباحاً إلى العاشرة مساءً.</li>
+              <li>الجمعة: من الثانية ظهراً إلى العاشرة مساءً.</li>
+              <li>الأحد: مغلق.</li>
+            </ul>
+            <p>يتوقف استقبال الزوار قبل الإغلاق بساعة وفق <a href={ministry}>وزارة الثقافة</a>. راجع <a href={visit}>معلومات الزيارة</a> قبل الذهاب في رمضان أو الأعياد والعطلات الرسمية.</p>
+          </section>
+          <section class="topic-section">
+            <h2>الدخول والتذاكر</h2>
+            <p>الدخول إلى القاعات الدائمة مجاني بحسب المتحف. لبعض المعارض والفعاليات حجز مسبق، لذا ابحث عن اسم الفعالية في <a href={tickets}>صفحة التذاكر</a> إذا كنت تخطط لحضورها.</p>
+          </section>
+          <section class="topic-section">
+            <h2>العنوان وأي مدخل تختار</h2>
+            <p>يقع المتحف في مركز الملك عبد العزيز التاريخي، وعنوانه البريدي <bdi>2722</bdi> طريق الملك سعود، حي المربع، الرياض <bdi>12631</bdi>. المدخل الرئيسي في الجهة الشرقية على شارع الملك فيصل. عند طلب سيارة، شارك <a href={map}>موقع المتحف</a> وحدد المدخل الشرقي للسائق.</p>
+            <p>إذا كنت داخل المركز التاريخي، يمكنك الوصول إلى المتحف من المدخل الغربي أو الجنوبي. قد يُغلق المدخل الجنوبي عند إقامة فعاليات خاصة، وعندها يوجّه المتحف الزوار إلى المدخل الغربي أو الشرقي.</p>
+          </section>
+          <section class="topic-section">
+            <h2>سهولة الوصول والتصوير</h2>
+            <p>توجد مصاعد ودورات مياه مهيأة، ويمكن طلب كرسي متحرك من الاستقبال. اسأل الموظفين قبل دخول القاعة إذا كان أحد أفراد مجموعتك يتأثر بالأصوات المرتفعة أو المؤثرات البصرية. يسمح المتحف بالتصوير بالهاتف أو بكاميرا صغيرة، ويوصي بتجنب الفلاش ومراعاة خصوصية الزوار. يتطلب استخدام الحامل داخل القاعات تصريحاً.</p>
+          </section>
+          <section class="topic-section">
+            <h2>زيارة المتحف ووادي نمار في يوم واحد</h2>
+            <p>إذا أردت جولة داخلية ثم مشياً في الهواء الطلق، فابدأ بتحديد وقت دخول المتحف واترك هامشاً للتنقل بين حي المربع وحي نمار. يوم الجمعة يفتح المتحف بعد الظهر، والأحد لا يتاح ضمن الجدول المعتاد. قبل الجزء الثاني من الرحلة، افتح <a href="/location/">خريطة شلال وادي نمار</a> لتوجيهك إلى نقطة الشلال.</p>
+          </section>
+        </article>
+        <aside>
+          <figure class="photo-card glass">
+            <img src={image.path} alt={image.alt} width="480" height="320" decoding="async" />
+            <figcaption>
+              <b>الممر الخارجي للمتحف</b>
+              تصوير <a href="https://commons.wikimedia.org/wiki/File:National_Museum_Riyadh_(6329553512).jpg"><bdi>Sammy Six</bdi></a> ·
+              <a href="https://creativecommons.org/licenses/by/2.0/"><bdi>CC BY 2.0</bdi></a> · نسخة مصغّرة بصيغة <bdi>WebP</bdi>.
+            </figcaption>
+          </figure>
+          <section class="article-card glass museum-sources">
+            <h2>مصادر الزيارة</h2>
+            <div class="inline-links">
+              <a href={visit}>المداخل وسهولة الوصول</a>
+              <a href={tickets}>التذاكر</a>
+              <a href={faq}>الأسئلة الشائعة للمتحف</a>
+              <a href={museumSite}>القاعات والمجموعات</a>
+              <a href={visitSaudi}>دليل المتحف على موقع روح السعودية</a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .museum-sources { margin-top: 24px; }
+</style>
